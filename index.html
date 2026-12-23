@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Foodie Hub - freshly prepared favourites, delicious flavours and easy online ordering.">
+  <title>Foodie Hub | Fresh food, good mood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="brand" href="#home">foodie<span>hub</span><b>.</b></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navFood" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navFood">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">Why us</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+        <li class="nav-item ms-lg-3"><a class="btn btn-orange" href="#order"><i class="bi bi-bag me-2"></i>Order now <span class="cart-count" id="navCartCount">0</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home"><div class="container hero-content">
+  <span class="hero-kicker"><i class="bi bi-stars"></i> FRESH • TASTY • MADE WITH LOVE</span>
+  <h1>Big flavour.<br><span>Good mood.</span></h1>
+  <p>Freshly prepared favourites, delicious flavours and little moments worth sharing. Find your next craving at Foodie Hub.</p>
+  <div class="hero-actions"><a href="#menu" class="btn btn-orange">Explore our menu <i class="bi bi-arrow-right ms-2"></i></a><a href="#about" class="btn-white">Our story</a></div>
+  <div class="hero-note"><i class="bi bi-check-circle-fill me-2"></i>Fresh ingredients • Big flavours • Happy moments</div>
+</div></header>
+
+<section class="section" id="menu"><div class="container">
+  <div class="section-head"><span class="eyebrow">Made to make you smile</span><h2>Find your favourite</h2><p>Explore our freshly prepared menu, from juicy burgers and oven-baked pizza to sweet treats and refreshing drinks.</p></div>
+  <div class="category-row" id="categoryButtons">
+    <button class="category-btn active" data-category="All">All dishes</button>
+    <button class="category-btn" data-category="Burgers">Burgers</button>
+    <button class="category-btn" data-category="Pizza">Pizza</button>
+    <button class="category-btn" data-category="Pasta">Pasta</button>
+    <button class="category-btn" data-category="Sides">Sides</button>
+    <button class="category-btn" data-category="Desserts">Desserts</button>
+    <button class="category-btn" data-category="Drinks">Drinks</button>
+  </div>
+  <div class="menu-meta"><span id="menuCount">18 delicious choices</span><span><i class="bi bi-camera-fill me-1"></i>Freshly served favourites</span></div>
+  <div class="row g-4" id="foodGrid"></div>
+</div></section>
+
+<section class="section section-soft" id="about"><div class="container">
+  <div class="section-head"><span class="eyebrow">A little about us</span><h2>Good food brings us together.</h2><p>We keep things simple: comforting favourites, quality ingredients and flavours made to brighten your day.</p></div>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="feature-box"><div class="feature-icon"><i class="bi bi-leaf"></i></div><h5>Fresh ingredients</h5><p>Thoughtfully selected ingredients in every delicious bite.</p></div></div>
+    <div class="col-md-4"><div class="feature-box"><div class="feature-icon"><i class="bi bi-heart"></i></div><h5>Made with care</h5><p>Your favourites prepared with attention and plenty of flavour.</p></div></div>
+    <div class="col-md-4"><div class="feature-box"><div class="feature-icon"><i class="bi bi-lightning-charge"></i></div><h5>Easy ordering</h5><p>Choose your dishes, add them to your cart and place a demo order.</p></div></div>
+  </div>
+</div></section>
+
+<section class="section" id="order"><div class="container">
+  <div class="section-head"><span class="eyebrow">Your favourites are waiting</span><h2>Place your order</h2><p>Add something tasty to your cart, then enter your delivery details.</p></div>
+  <div class="row g-4 justify-content-center">
+    <div class="col-lg-5"><div class="order-panel h-100"><div class="d-flex justify-content-between align-items-center mb-3"><h4 class="mb-0">Your cart</h4><span class="tag text-secondary" id="cartLabel">0 items</span></div><div id="cartItems"><div class="text-center text-secondary py-5"><i class="bi bi-bag fs-1 d-block mb-2"></i>Your cart is waiting for something yummy!</div></div><div class="d-flex justify-content-between pt-3 mt-2 border-top fw-bold fs-5"><span>Total</span><span id="cartTotal">$0.00</span></div><button class="btn btn-soft w-100 mt-3" id="clearCart" type="button">Clear cart</button></div></div>
+    <div class="col-lg-7"><form class="order-panel" id="orderForm" novalidate><h4 class="mb-4">Delivery details</h4><div class="row g-3">
+      <div class="col-md-6"><label class="form-label" for="customerName">Full name *</label><input class="form-control" id="customerName" required minlength="2" placeholder="Your name"><div class="invalid-feedback">Please enter your name.</div></div>
+      <div class="col-md-6"><label class="form-label" for="customerEmail">Email *</label><input class="form-control" id="customerEmail" type="email" required placeholder="you@example.com"><div class="invalid-feedback">Enter a valid email address.</div></div>
+      <div class="col-md-6"><label class="form-label" for="customerPhone">Phone number *</label><input class="form-control" id="customerPhone" type="tel" required placeholder="03XX XXXXXXX"><div class="invalid-feedback">Please enter your phone number.</div></div>
+      <div class="col-md-6"><label class="form-label" for="payment">Payment method</label><select class="form-select" id="payment"><option>Cash on delivery</option><option>Card on delivery</option></select></div>
+      <div class="col-12"><label class="form-label" for="deliveryAddress">Delivery address *</label><input class="form-control" id="deliveryAddress" required minlength="8" placeholder="Street, area, city"><div class="invalid-feedback">Please enter your complete address.</div></div>
+      <div class="col-12"><label class="form-label" for="orderNotes">Order notes (optional)</label><textarea class="form-control" id="orderNotes" rows="3" placeholder="Any special instructions?"></textarea></div>
+      <div class="col-12"><button class="btn btn-orange w-100" type="submit">Place my order <i class="bi bi-arrow-right ms-2"></i></button></div>
+    </div><p class="small text-secondary mt-3 mb-0">Demo checkout only — no real order or payment is submitted.</p></form></div>
+  </div>
+</div></section>
+
+<section class="section section-soft" id="reviews"><div class="container">
+  <div class="section-head"><span class="eyebrow">Kind words, happy tummies</span><h2>What our food lovers say</h2><p>A few smiles from customers who made Foodie Hub part of their day.</p></div>
+  <div class="row g-4">
+    <div class="col-md-4"><div class="review-card"><div class="stars">★★★★★</div><p>“The burger was juicy, full of flavour and beautifully served. Definitely ordering again!”</p><strong>Alex Morgan</strong><div class="small text-secondary">Food lover</div></div></div>
+    <div class="col-md-4"><div class="review-card"><div class="stars">★★★★★</div><p>“The pasta was creamy and delicious. I love how easy it is to browse the menu.”</p><strong>Jamie Smith</strong><div class="small text-secondary">Happy customer</div></div></div>
+    <div class="col-md-4"><div class="review-card"><div class="stars">★★★★★</div><p>“Ordered pizza for movie night and everyone loved it. Great flavours!”</p><strong>Taylor Reed</strong><div class="small text-secondary">Regular customer</div></div></div>
+  </div>
+</div></section>
+
+<footer><div class="container"><div class="row g-4">
+  <div class="col-lg-5"><a class="brand footer-brand" href="#home">foodie<span>hub</span><b>.</b></a><p class="footer-muted mt-3 pe-lg-5">Good food, good mood. Bringing fresh flavours and happy moments to your table.</p></div>
+  <div class="col-6 col-lg-2"><h6>Explore</h6><div class="d-grid gap-2 footer-muted"><a href="#home">Home</a><a href="#menu">Our menu</a><a href="#about">Why us</a><a href="#reviews">Reviews</a></div></div>
+  <div class="col-6 col-lg-2"><h6>Categories</h6><div class="d-grid gap-2 footer-muted"><a href="#menu">Burgers</a><a href="#menu">Pizza</a><a href="#menu">Pasta</a><a href="#menu">Desserts</a></div></div>
+  <div class="col-lg-3"><h6>Say hello</h6><p class="footer-muted mb-2"><i class="bi bi-envelope me-2"></i>hello@foodiehub.example</p><p class="footer-muted mb-2"><i class="bi bi-telephone me-2"></i>+1 (555) 123-4567</p><div class="d-flex gap-3 fs-5 mt-3"><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a></div></div>
+</div><hr class="border-secondary mt-5"><div class="d-flex flex-wrap justify-content-between gap-2 footer-muted"><span>© <span id="year"></span> Foodie Hub. All rights reserved.</span><span>Made for food lovers.</span></div></div></footer>
+<div class="toast-note" id="toastNote" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
